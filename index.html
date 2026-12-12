@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>Sohaib Kaidi | الملف الشخصي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --accent: #d4af37;
+  --accent-light: #f6df8c;
+  --accent-dark: #8f6b12;
+  --accent-rgb: 212, 175, 55;
+  --bg-dark: #060609;
+  --bg-card: #101016;
+  --text-main: #f5f2eb;
+  --text-muted: #a6a095;
+  --border-accent: rgba(var(--accent-rgb), 0.28);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Tajawal', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  overflow: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* إضاءة تتبع الماوس */
+#mouseGlow {
+  position: fixed;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.14) 0%, transparent 65%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  transition: width 0.3s, height 0.3s;
+}
+
+#particlesCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ================= هوك الدخول السينمائي ================= */
+#introHook {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #040406;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  transition: opacity 0.8s cubic-bezier(0.77, 0, 0.175, 1), transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.8s;
+}
+
+#introHook.hide {
+  opacity: 0;
+  transform: scale(1.06);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-emblem {
+  width: 78px;
+  height: 78px;
+  border-radius: 20px;
+  border: 2px solid var(--accent);
+  display: grid;
+  place-items: center;
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--accent-light);
+  box-shadow: 0 0 35px rgba(var(--accent-rgb), 0.4);
+  animation: pulseEmblem 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes pulseEmblem {
+  from { transform: scale(0.95) rotate(-3deg); box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.25); }
+  to { transform: scale(1.05) rotate(3deg); box-shadow: 0 0 45px rgba(var(--accent-rgb), 0.6); }
+}
+
+.intro-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.4rem, 3vw, 2.3rem);
+  letter-spacing: 5px;
+  color: var(--text-main);
+  text-transform: uppercase;
+  animation: fadeSlideUp 0.7s ease forwards;
+}
+
+.intro-sub {
+  color: var(--accent-light);
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.intro-bar {
+  width: 220px;
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.intro-progress {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent-light));
+  animation: loadBar 1.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes loadBar { to { width: 100%; } }
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= المسرح الأفقي الواحد ================= */
+.stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 6%;
+  background:
+    radial-gradient(circle at 80% 25%, rgba(var(--accent-rgb), 0.14), transparent 48%),
+    radial-gradient(circle at 15% 85%, rgba(var(--accent-rgb), 0.08), transparent 45%);
+}
+
+.horizontal-card {
+  width: 100%;
+  max-width: 1220px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: clamp(24px, 5vw, 70px);
+  align-items: center;
+}
+
+/* الجانب النصي */
+.info-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  opacity: 0;
+  transform: translateX(30px);
+  transition: 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+body.ready .info-side {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.hook-pill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 50px;
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-light);
+  font-size: 0.9rem;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+}
+
+.hook-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  box-shadow: 0 0 10px var(--accent);
+  animation: blinkDot 1.6s infinite;
+}
+@keyframes blinkDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
+
+/* الاسم - الزر السري */
+.name-heading {
+  font-family: 'Cinzel', 'Tajawal', serif;
+  font-size: clamp(2.2rem, 5vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 1px;
+  background: linear-gradient(100deg, var(--text-main) 10%, var(--accent-light) 55%, var(--accent) 95%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShine 5s linear infinite;
+  cursor: pointer;
+  user-select: none;
+  width: fit-content;
+  transition: transform 0.12s ease;
+}
+
+.name-heading:active {
+  transform: scale(0.97);
+}
+
+@keyframes textShine {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.hook-tagline {
+  font-size: clamp(1rem, 1.6vw, 1.22rem);
+  color: var(--text-muted);
+  min-height: 30px;
+  max-width: 580px;
+  line-height: 1.6;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--accent-light);
+  vertical-align: middle;
+  margin-inline-start: 4px;
+  animation: blinkDot 0.8s infinite;
+}
+
+/* بطاقات الهوية */
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.meta-chip {
+  background: var(--bg-card);
+  border: 1px solid var(--border-accent);
+  border-radius: 14px;
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.3s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.meta-chip:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-light);
+  box-shadow: 0 10px 28px rgba(var(--accent-rgb), 0.22);
+}
+
+.meta-icon {
+  color: var(--accent-light);
+  display: flex;
+  align-items: center;
+}
+
+.meta-label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  display: block;
+  line-height: 1.1;
+}
+
+.meta-val {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* أيقونات التواصل الاجتماعي */
+.social-dock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.social-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-light);
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  position: relative;
+  transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+.social-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent-light));
+  opacity: 0;
+  transition: 0.3s ease;
+  z-index: 0;
+}
+
+.social-btn svg {
+  width: 22px;
+  height: 22px;
+  position: relative;
+  z-index: 1;
+  transition: 0.3s ease;
+}
+
+.social-btn:hover {
+  transform: translateY(-5px) scale(1.06);
+  border-color: var(--accent-light);
+  box-shadow: 0 10px 25px rgba(var(--accent-rgb), 0.38);
+}
+
+.social-btn:hover::before { opacity: 1; }
+.social-btn:hover svg { color: #070709; transform: scale(1.08); }
+
+.social-btn.unlinked {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+.social-btn.hidden-link {
+  display: none;
+}
+
+/* ================= جانب صورة الأنمي التفاعلية ================= */
+.visual-side {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+  opacity: 0;
+  transform: translateX(-30px) scale(0.94);
+  transition: 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+body.ready .visual-side {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.avatar-stage {
+  position: relative;
+  width: clamp(240px, 30vw, 390px);
+  aspect-ratio: 1 / 1.06;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+}
+
+.halo-outer {
+  position: absolute;
+  width: 112%;
+  height: 112%;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(var(--accent-rgb), 0.4);
+  animation: spinOrbit 22s linear infinite;
+  pointer-events: none;
+}
+
+.halo-inner {
+  position: absolute;
+  width: 102%;
+  height: 102%;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  border-top-color: var(--accent-light);
+  border-bottom-color: var(--accent);
+  animation: spinOrbitReverse 14s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spinOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spinOrbitReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+.avatar-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  padding: 6px;
+  background: linear-gradient(140deg, var(--accent-light), rgba(var(--accent-rgb), 0.15) 45%, var(--accent));
+  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.85), 0 0 45px rgba(var(--accent-rgb), 0.28);
+  animation: floatFrame 5.5s ease-in-out infinite;
+  overflow: hidden;
+}
+
+@keyframes floatFrame {
+  0%, 100% { transform: translateY(0); box-shadow: 0 22px 55px rgba(0,0,0,0.85), 0 0 32px rgba(var(--accent-rgb), 0.24); }
+  50% { transform: translateY(-12px); box-shadow: 0 32px 70px rgba(0,0,0,0.92), 0 0 60px rgba(var(--accent-rgb), 0.45); }
+}
+
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0a0a10;
+  position: relative;
+}
+
+.avatar-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 32%, rgba(var(--accent-rgb), 0.28) 50%, transparent 68%);
+  background-size: 220% 100%;
+  animation: shimmerSweep 3.8s infinite linear;
+  pointer-events: none;
+}
+
+@keyframes shimmerSweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ================= لوحة التحكم ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 500;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+  animation: fadeInModal 0.25s ease;
+}
+@keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
+
+.admin-box {
+  background: var(--bg-card);
+  border: 1px solid var(--accent);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 780px;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.95);
+}
+
+.admin-header {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border-accent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.25);
+}
+
+.admin-header h2 {
+  font-size: 1.2rem;
+  color: var(--accent-light);
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--border-accent);
+  overflow-x: auto;
+  background: rgba(255,255,255,0.02);
+}
+
+.tab-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.tab-btn.active {
+  color: var(--accent-light);
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.12);
+}
+
+.admin-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.tab-panel { display: none; flex-direction: column; gap: 14px; }
+.tab-panel.active { display: flex; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 0.86rem; color: var(--accent-light); font-weight: 600; }
+
+input[type="text"], input[type="number"], input[type="url"], input[type="password"], textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-accent);
+  color: var(--text-main);
+  border-radius: 8px;
+  font-size: 0.94rem;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent-light);
+}
+
+.preset-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.preset-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-accent);
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: 0.2s;
+}
+.preset-btn:hover { border-color: var(--accent-light); transform: translateY(-2px); }
+.preset-dot { width: 16px; height: 16px; border-radius: 50%; }
+
+.color-pickers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.color-item {
+  background: var(--bg-dark);
+  border: 1px solid var(--border-accent);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.color-item input[type="color"] {
+  width: 38px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.admin-footer {
+  padding: 14px 22px;
+  border-top: 1px solid var(--border-accent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent), var(--accent-light));
+  color: #070709;
+  font-weight: 800;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border-accent);
+  color: var(--accent-light);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  color: #070709;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-weight: 800;
+  z-index: 999;
+  display: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}
+
+/* استجابة للهواتف الصغيرة */
+@media (max-width: 780px) and (orientation: portrait) {
+  html, body { overflow-y: auto; }
+  .stage { height: auto; min-height: 100dvh; padding: 34px 5%; }
+  .horizontal-card { grid-template-columns: 1fr; text-align: center; gap: 28px; }
+  .visual-side { order: -1; }
+  .info-side { align-items: center; }
+  .hook-pill { align-self: center; }
+  .meta-row, .social-dock { justify-content: center; }
+  .avatar-stage { width: 225px; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .stage { padding: 14px 4%; }
+  .avatar-stage { width: 210px; }
+  .name-heading { font-size: 2rem; }
+  .meta-chip { padding: 7px 12px; }
+  .social-btn { width: 40px; height: 40px; }
+}
+</style>
+</head>
+<body>
+
+<div id="mouseGlow"></div>
+<canvas id="particlesCanvas"></canvas>
+
+<div id="introHook">
+  <div class="intro-emblem">SK</div>
+  <div class="intro-title" id="introNameText">SOHAIB KAIDI</div>
+  <div class="intro-sub" id="introSubText">مرحباً بك في مساحتي الرقمية ✦</div>
+  <div class="intro-bar"><div class="intro-progress"></div></div>
+</div>
+
+<main class="stage">
+  <div class="horizontal-card">
+    <section class="info-side">
+      <div class="hook-pill">
+        <span class="hook-dot"></span>
+        <span id="displayBadge">هوية رقمية فاخرة ✦ الجزائر</span>
+      </div>
+
+      <h1 class="name-heading" id="secretNameTrigger" title="Sohaib Kaidi">Sohaib Kaidi</h1>
+
+      <p class="hook-tagline">
+        <span id="typingHook"></span><span class="typing-cursor"></span>
+      </p>
+
+      <div class="meta-row">
+        <div class="meta-chip">
+          <span class="meta-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </span>
+          <div>
+            <span class="meta-label">البلد</span>
+            <span class="meta-val" id="displayCountry">الجزائر</span>
+          </div>
+        </div>
+
+        <div class="meta-chip">
+          <span class="meta-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <span class="meta-label">الولاية</span>
+            <span class="meta-val" id="displayWilaya">المدية</span>
+          </div>
+        </div>
+
+        <div class="meta-chip">
+          <span class="meta-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <div>
+            <span class="meta-label">العمر</span>
+            <span class="meta-val" id="displayAge">--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-dock" id="socialDock"></div>
+    </section>
+
+    <section class="visual-side">
+      <div class="avatar-stage" id="tiltStage">
+        <div class="halo-outer"></div>
+        <div class="halo-inner"></div>
+        <div class="avatar-frame">
+          <div class="avatar-inner">
+            <img id="displayAvatar" src="" alt="Sohaib Kaidi Anime Avatar" />
+            <div class="avatar-shimmer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- لوحة التحكم -->
+<div class="modal-backdrop" id="adminModal">
+  <div class="admin-box" id="adminLoginBox" style="max-width:420px; padding:24px; gap:16px;">
+    <div class="admin-header" style="padding:0 0 14px;">
+      <h2>تسجيل دخول المسؤول</h2>
+      <button class="btn-ghost" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="field">
+      <label for="adminLoginId">معرّف المسؤول (ID)</label>
+      <input type="text" id="adminLoginId" autocomplete="username" placeholder="أدخل المعرّف" />
+    </div>
+    <div class="field">
+      <label for="adminLoginPassword">كلمة المرور</label>
+      <input type="password" id="adminLoginPassword" autocomplete="current-password" placeholder="أدخل كلمة المرور" />
+    </div>
+    <p id="adminLoginError" style="color:#ff6b6b; display:none; margin:0;">بيانات الدخول غير صحيحة.</p>
+    <button type="button" class="btn-primary" onclick="verifyAdminLogin()">دخول</button>
+  </div>
+
+  <div class="admin-box" id="adminBox">
+    <div class="admin-header">
+      <h2>لوحة التحكم الخاصة — Sohaib Kaidi</h2>
+      <button class="btn-ghost" onclick="closeAdmin()">✕</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="tab-btn active" onclick="switchTab('tabInfo', this)">المعلومات والهوك</button>
+      <button class="tab-btn" onclick="switchTab('tabColors', this)">الألوان والمظهر</button>
+      <button class="tab-btn" onclick="switchTab('tabAvatar', this)">صورة الأنمي</button>
+      <button class="tab-btn" onclick="switchTab('tabSocial', this)">مواقع التواصل</button>
+      <button class="tab-btn" onclick="switchTab('tabSecurity', this)">بيانات الدخول</button>
+    </div>
+
+    <div class="admin-body">
+      <div id="tabInfo" class="tab-panel active">
+        <div class="form-grid">
+          <div class="field">
+            <label>الاسم المعروض</label>
+            <input type="text" id="inName" />
+          </div>
+          <div class="field">
+            <label>العمر</label>
+            <input type="text" id="inAge" placeholder="مثلاً: 20 سنة" />
+          </div>
+          <div class="field">
+            <label>البلد</label>
+            <input type="text" id="inCountry" />
+          </div>
+          <div class="field">
+            <label>الولاية</label>
+            <input type="text" id="inWilaya" />
+          </div>
+        </div>
+        <div class="field">
+          <label>الشريط العلوي الصغير (Badge)</label>
+          <input type="text" id="inBadge" />
+        </div>
+        <div class="field">
+          <label>جمل الهوك المتحركة (افصل بين كل جملة بـ | )</label>
+          <textarea id="inHooks" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div id="tabColors" class="tab-panel">
+        <label style="color:var(--accent-light); font-weight:700;">قوالب ألوان جاهزة بضغطة واحدة:</label>
+        <div class="preset-grid">
+          <button type="button" class="preset-btn" onclick="applyPreset('#d4af37', '#060609', '#101016', '#f5f2eb')">
+            <span class="preset-dot" style="background:#d4af37;"></span> ذهبي ملكي
+          </button>
+          <button type="button" class="preset-btn" onclick="applyPreset('#00d2ff', '#050811', '#0c1324', '#eef6ff')">
+            <span class="preset-dot" style="background:#00d2ff;"></span> أزرق سايبر
+          </button>
+          <button type="button" class="preset-btn" onclick="applyPreset('#ff3b5c', '#0b0507', '#170b10', '#fff0f3')">
+            <span class="preset-dot" style="background:#ff3b5c;"></span> أحمر قرمزي
+          </button>
+          <button type="button" class="preset-btn" onclick="applyPreset('#a855f7', '#080510', '#130d21', '#f5efff')">
+            <span class="preset-dot" style="background:#a855f7;"></span> بنفسجي أنمي
+          </button>
+          <button type="button" class="preset-btn" onclick="applyPreset('#10b981', '#040a08', '#0b1713', '#ecfdf5')">
+            <span class="preset-dot" style="background:#10b981;"></span> زمردي
+          </button>
+        </div>
+
+        <label style="color:var(--accent-light); font-weight:700; margin-top:8px;">تخصيص الألوان يدوياً:</label>
+        <div class="color-pickers">
+          <div class="color-item">
+            <span>اللون الأساسي</span>
+            <input type="color" id="colAccent" />
+          </div>
+          <div class="color-item">
+            <span>لون الخلفية</span>
+            <input type="color" id="colBg" />
+          </div>
+          <div class="color-item">
+            <span>لون البطاقات</span>
+            <input type="color" id="colCard" />
+          </div>
+          <div class="color-item">
+            <span>لون النص</span>
+            <input type="color" id="colText" />
+          </div>
+        </div>
+      </div>
+
+      <div id="tabAvatar" class="tab-panel">
+        <div class="field">
+          <label>رفع صورة أنمي جديدة من جهازك:</label>
+          <input type="file" id="inAvatarFile" accept="image/*" />
+        </div>
+        <div class="field">
+          <label>أو ضع رابط صورة مباشر (URL):</label>
+          <input type="url" id="inAvatarUrl" placeholder="https://..." />
+        </div>
+        <div>
+          <button type="button" class="btn-ghost" onclick="restoreDefaultAvatar()">إرجاع صورة الأنمي الافتراضية</button>
+        </div>
+      </div>
+
+      <div id="tabSecurity" class="tab-panel">
+        <p style="color:var(--text-muted); margin:0;">يمكنك تغيير معرّف المسؤول وكلمة المرور من هنا.</p>
+        <div class="field">
+          <label for="inAdminId">معرّف المسؤول الجديد (ID)</label>
+          <input type="text" id="inAdminId" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="inAdminPassword">كلمة المرور الجديدة</label>
+          <input type="password" id="inAdminPassword" autocomplete="new-password" placeholder="اتركها فارغة إذا لا تريد تغييرها" />
+        </div>
+        <div class="field">
+          <label for="inAdminPasswordConfirm">تأكيد كلمة المرور الجديدة</label>
+          <input type="password" id="inAdminPasswordConfirm" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور الجديدة" />
+        </div>
+      </div>
+
+      <div id="tabSocial" class="tab-panel">
+        <div class="form-grid" id="socialInputsGrid"></div>
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-top:6px;">
+          <input type="checkbox" id="inHideEmptySocial" style="width:auto;" />
+          <span>إخفاء الأيقونات التي ليس لها رابط حالياً</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="admin-footer">
+      <button type="button" class="btn-ghost" onclick="resetAll()">استعادة الافتراضي</button>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-ghost" onclick="closeAdmin()">إلغاء</button>
+        <button type="button" class="btn-primary" onclick="saveSettings()">حفظ وتطبيق التغييرات</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// صورة أنمي مرسومة بدقة Vector
+function generateAnimeSVG(accentHex = "#d4af37") {
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 530">
+    <defs>
+      <radialGradient id="aura" cx="50%" cy="44%" r="55%">
+        <stop offset="0%" stop-color="${accentHex}" stop-opacity="0.55"/>
+        <stop offset="55%" stop-color="${accentHex}" stop-opacity="0.14"/>
+        <stop offset="100%" stop-color="#07070b" stop-opacity="1"/>
+      </radialGradient>
+      <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#171722"/>
+        <stop offset="100%" stop-color="#09090e"/>
+      </linearGradient>
+      <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1f2030"/>
+        <stop offset="100%" stop-color="#0b0b12"/>
+      </linearGradient>
+      <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <rect width="500" height="530" fill="#07070b"/>
+    <rect width="500" height="530" fill="url(#aura)"/>
+    <circle cx="250" cy="220" r="165" fill="none" stroke="${accentHex}" stroke-width="1.5" stroke-opacity="0.35" stroke-dasharray="10 8"/>
+    <circle cx="250" cy="220" r="140" fill="none" stroke="${accentHex}" stroke-width="1" stroke-opacity="0.22"/>
+    <circle cx="110" cy="140" r="3" fill="${accentHex}" opacity="0.8"/>
+    <circle cx="395" cy="165" r="4" fill="${accentHex}" opacity="0.7"/>
+    <circle cx="360" cy="310" r="2.5" fill="${accentHex}" opacity="0.8"/>
+    <circle cx="135" cy="295" r="3" fill="${accentHex}" opacity="0.6"/>
+    <path d="M55,530 L105,365 Q145,335 200,340 L250,375 L300,340 Q355,335 395,365 L445,530 Z" fill="url(#coat)" stroke="${accentHex}" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M168,342 L196,295 L250,350 L304,295 L332,342 L292,395 L250,372 L208,395 Z" fill="#12121b" stroke="${accentHex}" stroke-width="2" stroke-opacity="0.6"/>
+    <path d="M222,285 L222,345 L250,362 L278,345 L278,285 Z" fill="#d9b69c"/>
+    <path d="M222,288 Q250,315 278,288 L278,308 Q250,326 222,308 Z" fill="#b4896c"/>
+    <path d="M180,175 Q176,245 205,280 Q232,306 250,308 Q268,306 295,280 Q324,245 320,175 Q318,125 250,125 Q182,125 180,175 Z" fill="#ebd0ba"/>
+    <path d="M180,205 Q167,208 171,234 Q175,248 184,244 Z" fill="#dec0a8"/>
+    <path d="M320,205 Q333,208 329,234 Q325,248 316,244 Z" fill="#dec0a8"/>
+    <g filter="url(#glow)">
+      <path d="M196,208 L234,214 L230,224 L199,221 Z" fill="#0d0d14"/>
+      <ellipse cx="216" cy="217" rx="9" ry="7" fill="${accentHex}"/>
+      <circle cx="218" cy="215" r="3" fill="#ffffff"/>
+      <path d="M304,208 L266,214 L270,224 L301,221 Z" fill="#0d0d14"/>
+      <ellipse cx="284" cy="217" rx="9" ry="7" fill="${accentHex}"/>
+      <circle cx="286" cy="215" r="3" fill="#ffffff"/>
+    </g>
+    <path d="M192,197 L237,206" stroke="#111118" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M308,197 L263,206" stroke="#111118" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M249,235 L246,249 L252,251" fill="none" stroke="#b68a6d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M234,273 Q250,279 266,272" fill="none" stroke="#8a5e4a" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M165,220 Q152,165 182,118 Q195,88 232,78 Q265,64 295,88 Q336,105 342,165 Q346,205 330,228 L320,185 L306,215 L298,162 L274,218 L264,154 L248,224 L234,158 L212,216 L198,164 L182,212 Z" fill="url(#hairGrad)"/>
+    <path d="M195,112 Q245,86 298,112" fill="none" stroke="${accentHex}" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+    <path d="M250,375 L250,530" stroke="${accentHex}" stroke-width="2" stroke-opacity="0.45"/>
+  </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+const SOCIAL_META = [
+  { key: "instagram", label: "Instagram", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>` },
+  { key: "facebook", label: "Facebook", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>` },
+  { key: "tiktok", label: "TikTok", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>` },
+  { key: "youtube", label: "YouTube", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>` },
+  { key: "telegram", label: "Telegram", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>` },
+  { key: "whatsapp", label: "WhatsApp", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>` },
+  { key: "x", label: "X / Twitter", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg>` },
+  { key: "github", label: "GitHub", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>` }
+];
+
+const DEFAULT_CONFIG = {
+  name: "Sohaib Kaidi",
+  country: "الجزائر",
+  wilaya: "المدية",
+  age: "--",
+  badge: "هوية رقمية فاخرة ✦ الجزائر",
+  hooks: [
+    "حضور رقمي يجمع بين الفخامة والبساطة.",
+    "من ولاية المدية نحو آفاق الإبداع الرقمي.",
+    "أهلاً بك في مساحتي الرقمية."
+  ],
+  avatarCustom: "",
+  colors: {
+    accent: "#d4af37",
+    bg: "#060609",
+    card: "#101016",
+    text: "#f5f2eb"
+  },
+  social: {
+    instagram: "",
+    facebook: "",
+    tiktok: "",
+    youtube: "",
+    telegram: "",
+    whatsapp: "",
+    x: "",
+    github: ""
+  },
+  hideEmptySocial: false
+};
+
+let config = JSON.parse(localStorage.getItem("sohaib_profile_v1")) || structuredClone(DEFAULT_CONFIG);
+const DEFAULT_ADMIN_CREDENTIALS = { id: "SK-ADMIN-2026", password: "Kaidi@2026!" };
+let adminCredentials = JSON.parse(localStorage.getItem("sohaib_admin_credentials_v1")) || { ...DEFAULT_ADMIN_CREDENTIALS };
+if (!Array.isArray(config.hooks)) config.hooks = [...DEFAULT_CONFIG.hooks];
+config.hooks = config.hooks.filter(line => !/اضغط على اسمي.*5|5 ضغطات على اسمك|لوحة التحكم السرية/i.test(line));
+
+function hexToRgb(hex) {
+  const clean = hex.replace("#", "");
+  const bigint = parseInt(clean, 16);
+  return { r: (bigint >> 16) & 255, g: (bigint >> 8) & 255, b: bigint & 255 };
+}
+
+function adjustColor(hex, amount) {
+  const { r, g, b } = hexToRgb(hex);
+  const clamp = v => Math.max(0, Math.min(255, v));
+  const toHex = v => clamp(v).toString(16).padStart(2, "0");
+  return `#${toHex(r + amount)}${toHex(g + amount)}${toHex(b + amount)}`;
+}
+
+let currentAccentRgb = "212, 175, 55";
+
+function applyThemeColors(colors) {
+  const root = document.documentElement;
+  const { r, g, b } = hexToRgb(colors.accent);
+  currentAccentRgb = `${r}, ${g}, ${b}`;
+
+  root.style.setProperty("--accent", colors.accent);
+  root.style.setProperty("--accent-light", adjustColor(colors.accent, 45));
+  root.style.setProperty("--accent-dark", adjustColor(colors.accent, -55));
+  root.style.setProperty("--accent-rgb", currentAccentRgb);
+  root.style.setProperty("--bg-dark", colors.bg);
+  root.style.setProperty("--bg-card", colors.card);
+  root.style.setProperty("--text-main", colors.text);
+}
+
+function renderSite() {
+  applyThemeColors(config.colors);
+
+  document.getElementById("secretNameTrigger").textContent = config.name;
+  document.getElementById("introNameText").textContent = config.name.toUpperCase();
+  document.getElementById("displayCountry").textContent = config.country;
+  document.getElementById("displayWilaya").textContent = config.wilaya;
+  document.getElementById("displayAge").textContent = config.age && config.age.trim() !== "" ? config.age : "--";
+  document.getElementById("displayBadge").textContent = config.badge;
+
+  const avatarEl = document.getElementById("displayAvatar");
+  avatarEl.src = config.avatarCustom ? config.avatarCustom : generateAnimeSVG(config.colors.accent);
+  avatarEl.onerror = () => { avatarEl.src = generateAnimeSVG(config.colors.accent); };
+
+  const dock = document.getElementById("socialDock");
+  dock.innerHTML = "";
+  SOCIAL_META.forEach(item => {
+    const url = (config.social[item.key] || "").trim();
+    const hasUrl = url.length > 0;
+    const hideClass = (!hasUrl && config.hideEmptySocial) ? "hidden-link" : "";
+    const unlinkedClass = !hasUrl ? "unlinked" : "";
+
+    const a = document.createElement("a");
+    a.className = `social-btn ${unlinkedClass} ${hideClass}`;
+    a.title = item.label;
+    a.innerHTML = item.icon;
+
+    if (hasUrl) {
+      a.href = url.startsWith("http") || url.startsWith("mailto:") ? url : `https://${url}`;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    } else {
+      a.href = "#";
+      a.onclick = (e) => {
+        e.preventDefault();
+        showToast("لم تتم إضافة رابط بعد");
+      };
+    }
+    dock.appendChild(a);
+  });
+}
+
+/* تأثير الكتابة التلقائية */
+let typingTimer = null;
+function startTypingHook() {
+  clearTimeout(typingTimer);
+  const el = document.getElementById("typingHook");
+  const list = (config.hooks && config.hooks.length) ? config.hooks : DEFAULT_CONFIG.hooks;
+  let idx = 0, charIdx = 0, deleting = false;
+
+  function step() {
+    const current = list[idx % list.length];
+    if (!deleting) {
+      el.textContent = current.slice(0, ++charIdx);
+      if (charIdx === current.length) {
+        deleting = true;
+        typingTimer = setTimeout(step, 2200);
+        return;
+      }
+      typingTimer = setTimeout(step, 42);
+    } else {
+      el.textContent = current.slice(0, --charIdx);
+      if (charIdx === 0) {
+        deleting = false;
+        idx++;
+        typingTimer = setTimeout(step, 350);
+        return;
+      }
+      typingTimer = setTimeout(step, 22);
+    }
+  }
+  step();
+}
+
+/* ================= الدخول السري ================= */
+let clickCount = 0;
+let clickResetTimer = null;
+
+document.getElementById("secretNameTrigger").addEventListener("click", () => {
+  clickCount++;
+  clearTimeout(clickResetTimer);
+  clickResetTimer = setTimeout(() => { clickCount = 0; }, 2200);
+
+  if (clickCount >= 5) {
+    clickCount = 0;
+    openAdmin();
+  }
+});
+
+/* ================= لوحة التحكم ================= */
+function openAdmin() {
+  document.getElementById("adminModal").classList.add("open");
+  document.getElementById("adminLoginBox").style.display = "flex";
+  document.getElementById("adminBox").style.display = "none";
+  document.getElementById("adminLoginId").value = "";
+  document.getElementById("adminLoginPassword").value = "";
+  document.getElementById("adminLoginError").style.display = "none";
+}
+
+window.verifyAdminLogin = () => {
+  const enteredId = document.getElementById("adminLoginId").value.trim();
+  const enteredPassword = document.getElementById("adminLoginPassword").value;
+  if (enteredId !== adminCredentials.id || enteredPassword !== adminCredentials.password) {
+    document.getElementById("adminLoginError").style.display = "block";
+    return;
+  }
+  document.getElementById("adminLoginBox").style.display = "none";
+  document.getElementById("adminBox").style.display = "flex";
+  loadAdminPanel();
+};
+
+function loadAdminPanel() {
+  document.getElementById("inAdminId").value = adminCredentials.id;
+  document.getElementById("inAdminPassword").value = "";
+  document.getElementById("inAdminPasswordConfirm").value = "";
+  document.getElementById("inName").value = config.name;
+  document.getElementById("inAge").value = config.age === "--" ? "" : config.age;
+  document.getElementById("inCountry").value = config.country;
+  document.getElementById("inWilaya").value = config.wilaya;
+  document.getElementById("inBadge").value = config.badge;
+  document.getElementById("inHooks").value = config.hooks.join(" | ");
+
+  document.getElementById("colAccent").value = config.colors.accent;
+  document.getElementById("colBg").value = config.colors.bg;
+  document.getElementById("colCard").value = config.colors.card;
+  document.getElementById("colText").value = config.colors.text;
+
+  document.getElementById("inAvatarUrl").value = config.avatarCustom.startsWith("http") ? config.avatarCustom : "";
+  document.getElementById("inHideEmptySocial").checked = Boolean(config.hideEmptySocial);
+
+  const grid = document.getElementById("socialInputsGrid");
+  grid.innerHTML = "";
+  SOCIAL_META.forEach(item => {
+    grid.innerHTML += `
+      <div class="field">
+        <label>${item.label}</label>
+        <input type="url" id="soc_${item.key}" value="${config.social[item.key] || ""}" placeholder="https://..." />
+      </div>
+    `;
+  });
+
+  document.getElementById("adminModal").classList.add("open");
+}
+
+function closeAdmin() {
+  document.getElementById("adminModal").classList.remove("open");
+  document.getElementById("adminLoginBox").style.display = "none";
+  document.getElementById("adminBox").style.display = "none";
+  applyThemeColors(config.colors);
+}
+
+window.switchTab = (tabId, btn) => {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById(tabId).classList.add("active");
+};
+
+["colAccent", "colBg", "colCard", "colText"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => {
+    const tempColors = {
+      accent: document.getElementById("colAccent").value,
+      bg: document.getElementById("colBg").value,
+      card: document.getElementById("colCard").value,
+      text: document.getElementById("colText").value
+    };
+    applyThemeColors(tempColors);
+    if (!config.avatarCustom) {
+      document.getElementById("displayAvatar").src = generateAnimeSVG(tempColors.accent);
+    }
+  });
+});
+
+window.applyPreset = (accent, bg, card, text) => {
+  document.getElementById("colAccent").value = accent;
+  document.getElementById("colBg").value = bg;
+  document.getElementById("colCard").value = card;
+  document.getElementById("colText").value = text;
+  applyThemeColors({ accent, bg, card, text });
+  if (!config.avatarCustom) {
+    document.getElementById("displayAvatar").src = generateAnimeSVG(accent);
+  }
+};
+
+// رفع الصورة وضغطها
+let pendingUploadedImg = null;
+document.getElementById("inAvatarFile").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      const maxW = 600;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      pendingUploadedImg = canvas.toDataURL("image/jpeg", 0.85);
+      document.getElementById("displayAvatar").src = pendingUploadedImg;
+      showToast("تم تجهيز الصورة، اضغط حفظ لتثبيتها!");
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+window.restoreDefaultAvatar = () => {
+  pendingUploadedImg = "";
+  document.getElementById("inAvatarUrl").value = "";
+  document.getElementById("inAvatarFile").value = "";
+  config.avatarCustom = "";
+  document.getElementById("displayAvatar").src = generateAnimeSVG(document.getElementById("colAccent").value);
+  showToast("تمت استعادة صورة الأنمي الافتراضية");
+};
+
+window.saveSettings = () => {
+  const newAdminId = document.getElementById("inAdminId").value.trim();
+  const newPassword = document.getElementById("inAdminPassword").value;
+  const confirmPassword = document.getElementById("inAdminPasswordConfirm").value;
+  if (!newAdminId) {
+    showToast("معرّف المسؤول لا يمكن أن يكون فارغاً");
+    switchTab("tabSecurity", document.querySelector('[onclick*="tabSecurity"]'));
+    return;
+  }
+  if (newPassword || confirmPassword) {
+    if (newPassword.length < 8) {
+      showToast("كلمة المرور يجب أن تكون 8 أحرف على الأقل");
+      switchTab("tabSecurity", document.querySelector('[onclick*="tabSecurity"]'));
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      showToast("تأكيد كلمة المرور غير مطابق");
+      switchTab("tabSecurity", document.querySelector('[onclick*="tabSecurity"]'));
+      return;
+    }
+    adminCredentials.password = newPassword;
+  }
+  adminCredentials.id = newAdminId;
+  localStorage.setItem("sohaib_admin_credentials_v1", JSON.stringify(adminCredentials));
+
+  config.name = document.getElementById("inName").value.trim() || "Sohaib Kaidi";
+  config.age = document.getElementById("inAge").value.trim() || "--";
+  config.country = document.getElementById("inCountry").value.trim() || "الجزائر";
+  config.wilaya = document.getElementById("inWilaya").value.trim() || "المدية";
+  config.badge = document.getElementById("inBadge").value.trim() || "";
+
+  const hooksRaw = document.getElementById("inHooks").value.split("|").map(s => s.trim()).filter(Boolean);
+  config.hooks = hooksRaw.length ? hooksRaw : DEFAULT_CONFIG.hooks;
+
+  config.colors = {
+    accent: document.getElementById("colAccent").value,
+    bg: document.getElementById("colBg").value,
+    card: document.getElementById("colCard").value,
+    text: document.getElementById("colText").value
+  };
+
+  const urlInput = document.getElementById("inAvatarUrl").value.trim();
+  if (pendingUploadedImg !== null) {
+    config.avatarCustom = pendingUploadedImg;
+    pendingUploadedImg = null;
+  } else if (urlInput) {
+    config.avatarCustom = urlInput;
+  }
+
+  SOCIAL_META.forEach(item => {
+    config.social[item.key] = document.getElementById(`soc_${item.key}`).value.trim();
+  });
+  config.hideEmptySocial = document.getElementById("inHideEmptySocial").checked;
+
+  localStorage.setItem("sohaib_profile_v1", JSON.stringify(config));
+  renderSite();
+  startTypingHook();
+  document.getElementById("adminModal").classList.remove("open");
+  showToast("تم حفظ وتحديث الموقع بنجاح ✓");
+};
+
+window.resetAll = () => {
+  if (!confirm("هل تريد استعادة جميع الإعدادات الافتراضية؟")) return;
+  localStorage.removeItem("sohaib_profile_v1");
+  config = structuredClone(DEFAULT_CONFIG);
+  config.hooks = config.hooks.filter(line => !/اضغط على اسمي.*5|5 ضغطات على اسمك|لوحة التحكم السرية/i.test(line));
+  pendingUploadedImg = null;
+  renderSite();
+  startTypingHook();
+  openAdmin();
+  showToast("تمت استعادة الإعدادات الافتراضية");
+};
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => { t.style.display = "none"; }, 3000);
+}
+
+/* ================= التأثيرات البصرية ================= */
+const mouseGlow = document.getElementById("mouseGlow");
+const tiltStage = document.getElementById("tiltStage");
+let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+
+window.addEventListener("mousemove", (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  mouseGlow.style.left = `${mouseX}px`;
+  mouseGlow.style.top = `${mouseY}px`;
+
+  if (window.innerWidth > 780) {
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+    const rx = ((mouseY - cy) / cy) * -9;
+    const ry = ((mouseX - cx) / cx) * 9;
+    tiltStage.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+  }
+});
+
+// شبكة الجزيئات المتصلة في الخلفية
+const canvas = document.getElementById("particlesCanvas");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+for (let i = 0; i < 48; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.55,
+    vy: (Math.random() - 0.5) * 0.55,
+    r: Math.random() * 2 + 0.8
+  });
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+    const dxm = p.x - mouseX;
+    const dym = p.y - mouseY;
+    const distM = Math.hypot(dxm, dym);
+    if (distM < 120) {
+      p.x += dxm * 0.015;
+      p.y += dym * 0.015;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${currentAccentRgb}, 0.65)`;
+    ctx.fill();
+
+    for (let j = i + 1; j < particles.length; j++) {
+      const q = particles[j];
+      const d = Math.hypot(p.x - q.x, p.y - q.y);
+      if (d < 130) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.strokeStyle = `rgba(${currentAccentRgb}, ${(1 - d / 130) * 0.18})`;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animateParticles);
+}
+
+/* التشغيل عند فتح الصفحة */
+renderSite();
+animateParticles();
+
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document.getElementById("introHook").classList.add("hide");
+    document.body.classList.add("ready");
+    startTypingHook();
+  }, 1650);
+});
+</script>
+</body>
+</html>
